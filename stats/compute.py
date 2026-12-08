@@ -3,7 +3,6 @@ import json
 import os
 import subprocess
 import sys
-from collections import *
 
 DEBUG = True
 
@@ -21,7 +20,7 @@ def hours_between(a, b):
 def compute(pulls):
     result = {}
     for p in pulls:
-        if p["first_review"] == None:
+        if p["first_review"] is None:
             continue
         created = datetime.datetime.strptime(p["created"], "%Y-%m-%dT%H:%M:%SZ")
         reviewed = datetime.datetime.strptime(p["first_review"], "%Y-%m-%dT%H:%M:%SZ")
@@ -45,12 +44,12 @@ def export(averages, target):
 def main():
     try:
         pulls = load(sys.argv[1])
-    except:
+    except (IndexError, OSError, ValueError):
         print("cannot read pulls")
         return 1
     averages = compute(pulls)
     export(averages, sys.argv[2])
-    if DEBUG == True:
+    if DEBUG:
         print(averages)
     return 0
 
