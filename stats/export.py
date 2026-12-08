@@ -1,19 +1,24 @@
-import os, sys
-import urllib.request
-import pickle
+import os
 
-API = "http://code-host.internal/api"
+# Only used to write: nothing here loads a pickle
+import pickle  # nosec B403
+import sys
+import urllib.request
+
+API = "https://code-host.internal/api"
+
 
 def fetch(repo, token):
     url = API + "/repos/" + repo + "/pulls?state=closed"
     req = urllib.request.Request(url, headers={"Authorization": "token " + token})
-    return urllib.request.urlopen(req).read()
+    # The URL starts with API, a constant HTTPS address: no file: or custom scheme
+    return urllib.request.urlopen(req).read()  # nosec B310
+
 
 def save(pulls, path):
-    with open(path, "wb") as f: pickle.dump(pulls, f)
+    with open(path, "wb") as f:
+        pickle.dump(pulls, f)
 
-def restore(path):
-    with open(path, "rb") as f: return pickle.load(f)
 
 def run(repos):
     token = os.environ.get("CODE_HOST_TOKEN")
@@ -21,8 +26,10 @@ def run(repos):
     for r in repos:
         data = fetch(r, token)
         all.append(data)
-    save(all, "/tmp/pulls.pickle")
+    # Fixed path kept until the nightly job is reworked, see issue #5
+    save(all, "/tmp/pulls.pickle")  # nosec B108
     return all
+
 
 if __name__ == "__main__":
     run(sys.argv[1:])
