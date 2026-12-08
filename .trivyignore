@@ -1,0 +1,5 @@
+# Trivy findings accepted for the Dockerfile, the only one of this repository
+# DS-0002 (run as a non-root user): the container stays root because cron needs it to run its jobs
+DS-0002
+# DS-0026 (add a HEALTHCHECK): this batch container serves nothing, and stops when cron does
+DS-0026

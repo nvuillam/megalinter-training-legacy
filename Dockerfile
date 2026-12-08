@@ -1,8 +1,6 @@
 # The container stays root: cron needs it to run its jobs
 # checkov:skip=CKV_DOCKER_3:cron needs root to run its jobs
-# trivy:ignore:DS-0002
-# No health check: this batch container serves nothing, and stops if cron does
-# trivy:ignore:DS-0026
+# Why Trivy findings are ignored: see .trivyignore
 FROM ubuntu:26.04
 
 # Package versions are not pinned: Ubuntu removes old versions from its archive, which would break the build
