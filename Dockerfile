@@ -1,6 +1,16 @@
-FROM ubuntu
-RUN apt-get update
-RUN apt-get install -y python3 cron mailutils
-ADD . /opt/reviewer-stats
+# The container stays root: cron needs it to run its jobs
+# checkov:skip=CKV_DOCKER_3:cron needs root to run its jobs
+# Why Trivy findings are ignored: see .trivyignore
+FROM ubuntu:26.04
+
+# Package versions are not pinned: Ubuntu removes old versions from its archive, which would break the build
+# postfix and ca-certificates are listed because --no-install-recommends would leave them out:
+# mail needs a transfer agent to send, and HTTPS needs the certificate authorities
+# hadolint ignore=DL3008
+RUN apt-get update \
+	&& apt-get install -y --no-install-recommends ca-certificates cron mailutils postfix python3 \
+	&& rm -rf /var/lib/apt/lists/*
+
+COPY . /opt/reviewer-stats
 RUN chmod 777 /opt/reviewer-stats
-CMD cron -f
+CMD ["cron", "-f"]

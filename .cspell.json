@@ -14,8 +14,10 @@
   "words": [
     "artipacked",
     "filesonly",
+    "healthcheck",
     "isort",
     "jsonlint",
+    "mailutils",
     "megalinter",
     "nvuillam",
     "oxsecurity",
