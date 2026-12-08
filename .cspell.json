@@ -11,6 +11,20 @@
   ],
   "language": "en",
   "noConfigSearch": true,
-  "words": ["megalinter", "oxsecurity"],
+  "words": [
+    "artipacked",
+    "filesonly",
+    "isort",
+    "jsonlint",
+    "megalinter",
+    "nvuillam",
+    "oxsecurity",
+    "sarif",
+    "shellcheck",
+    "shfmt",
+    "sqlfluff",
+    "stefanzweifel",
+    "zizmor"
+  ],
   "version": "0.2"
 }
