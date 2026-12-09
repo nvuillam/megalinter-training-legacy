@@ -1,7 +1,6 @@
 import datetime
 import json
 import os
-import subprocess
 import sys
 
 DEBUG = True
@@ -35,7 +34,7 @@ def compute(pulls):
 
 
 def export(averages, target):
-    subprocess.call("mkdir -p " + target, shell=True)
+    os.makedirs(target, exist_ok=True)
     out = open(os.path.join(target, "averages.json"), "w")
     out.write(json.dumps(averages))
     out.close()

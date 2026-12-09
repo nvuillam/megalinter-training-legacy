@@ -32,8 +32,6 @@ DISABLE_ERRORS_LINTERS:
   # From the shared base: lychee checks external websites
   - SPELL_LYCHEE
   # legacy debt, remove when fixed
-  - PYTHON_BANDIT
-  - REPOSITORY_DEVSKIM
   - SPELL_CSPELL
   - SQL_SQLFLUFF
 
