@@ -33,7 +33,6 @@ DISABLE_ERRORS_LINTERS:
   - SPELL_LYCHEE
   # legacy debt, remove when fixed
   - SPELL_CSPELL
-  - SQL_SQLFLUFF
 
 # Linters run by native mode (without Docker). CI keeps running every active linter
 NATIVE_LINTERS:
