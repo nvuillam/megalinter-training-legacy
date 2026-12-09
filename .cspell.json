@@ -27,6 +27,7 @@
     "shfmt",
     "sqlfluff",
     "stefanzweifel",
+    "venv",
     "zizmor"
   ],
   "version": "0.2"
