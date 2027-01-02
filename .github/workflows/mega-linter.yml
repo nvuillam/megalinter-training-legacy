@@ -122,7 +122,11 @@ jobs:
           #     github.event_name == 'push' &&
           #     github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
           #   }}
-          VALIDATE_ALL_CODEBASE: true
+          VALIDATE_ALL_CODEBASE: >-
+            ${{
+              github.event_name == 'push' &&
+              github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+            }}
 
           # Disable LLM Advisor for bot PRs (dependabot, renovate, etc.)
           # This wins over LLM_ADVISOR_ENABLED of .mega-linter.yml
