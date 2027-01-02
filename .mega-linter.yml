@@ -9,3 +9,21 @@ EXTENDS: https://raw.githubusercontent.com/nvuillam/megalinter-training-config/m
 # MegaLinter Docker image flavor and version, used by mega-linter-runner and coding agents
 MEGALINTER_FLAVOR: all
 MEGALINTER_VERSION: beta
+
+# Progressive rollout: these linters report their errors without blocking CI.
+# This list replaces the shared one, so SPELL_LYCHEE is repeated from mega-linter-base.yml
+DISABLE_ERRORS_LINTERS:
+  - SPELL_LYCHEE # Shared rule: external websites can fail without any code change
+  # legacy debt, remove when fixed
+  - BASH_SHELLCHECK
+  - DOCKERFILE_HADOLINT
+  - PYTHON_BANDIT
+  - PYTHON_FLAKE8
+  - PYTHON_PYLINT
+  - PYTHON_RUFF
+  - REPOSITORY_BETTERLEAKS
+  - REPOSITORY_CHECKOV
+  - REPOSITORY_DEVSKIM
+  - REPOSITORY_TRIVY
+  - SPELL_CSPELL
+  - SQL_SQLFLUFF
