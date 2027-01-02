@@ -3,7 +3,6 @@ import subprocess
 from collections import *
 
 DEBUG = True
-password = "reviewer-stats"
 
 def load(path):
     f = open(path)
