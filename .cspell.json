@@ -1,0 +1,31 @@
+{
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/vscode-extension/**",
+    "**/.git/**",
+    "**/.pnpm-lock.json",
+    ".vscode",
+    "megalinter",
+    "package-lock.json",
+    "report"
+  ],
+  "language": "en",
+  "noConfigSearch": true,
+  "words": [
+    "DEVSKIM",
+    "PYLINT",
+    "SHELLCHECK",
+    "SQLFLUFF",
+    "artipacked",
+    "jscpd",
+    "megalinter",
+    "nocasematch",
+    "oxsecurity",
+    "shopt",
+    "skipfix",
+    "stefanzweifel",
+    "venv",
+    "zizmor"
+  ],
+  "version": "0.2"
+}
